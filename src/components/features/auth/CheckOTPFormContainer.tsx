@@ -12,6 +12,7 @@ import { checkOTP, getOTP } from "@/services/authService";
 import { ApiError } from "@/types";
 import CheckOTPForm from "./CheckOTPForm";
 import { useRouter } from "next/navigation";
+import { toEnglishDigits } from "@/utils/numberFormatter";
 
 type CheckOTPFormContainerProps = {
   setStep: Dispatch<SetStateAction<number>>;
@@ -30,6 +31,7 @@ export default function CheckOTPFormContainer({
   onResend,
   onSuccess,
 }: CheckOTPFormContainerProps) {
+  const normalizedPhoneNumber = toEnglishDigits(phoneNumber).trim();
   const queryClient = useQueryClient();
   const router = useRouter();
 
@@ -46,7 +48,7 @@ export default function CheckOTPFormContainer({
     reset,
   } = useForm<CheckOTPFormValues>({
     resolver: yupResolver(checkOTPSchema),
-    defaultValues: { otp: "", phoneNumber },
+    defaultValues: { otp: "", phoneNumber: normalizedPhoneNumber },
     mode: "onChange",
   });
 
@@ -71,9 +73,11 @@ export default function CheckOTPFormContainer({
 
   const handleResend = async () => {
     try {
-      const data = await resendOTPMutate({ phoneNumber });
+      const data = await resendOTPMutate({
+        phoneNumber: normalizedPhoneNumber,
+      });
       toast.success(data.message);
-      reset({ otp: "", phoneNumber });
+      reset({ otp: "", phoneNumber: normalizedPhoneNumber });
       onResend();
     } catch (error) {
       const err = error as ApiError;

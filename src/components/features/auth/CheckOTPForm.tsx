@@ -56,7 +56,7 @@ const CheckOTPForm = ({
         کد تائید
       </h3>
       <p className="text-sm md:text-xs text-gray-7 mb-6 text-center">
-        کد تایید پنج‌رقمی به شماره {toPersianDigits(phoneNumber)} ارسال شد.
+        کد تایید شش‌رقمی به شماره {toPersianDigits(phoneNumber)} ارسال شد.
       </p>
       <form onSubmit={onSubmit} className="w-full">
         <Field dir="ltr" className="w-full font-sans!">
@@ -68,6 +68,8 @@ const CheckOTPForm = ({
                 id="otp"
                 maxLength={6}
                 value={field.value}
+                inputMode="numeric"
+                autoComplete="one-time-code"
                 onChange={field.onChange}
               >
                 <InputOTPGroup>
@@ -76,6 +78,7 @@ const CheckOTPForm = ({
                       key={index}
                       index={index}
                       aria-invalid={hasOtpError}
+                      className="font-sans!"
                     />
                   ))}
                 </InputOTPGroup>

@@ -5,13 +5,25 @@ import {
   UpdateProfilePayload,
 } from "@/types";
 import http from "./httpService";
+import { toEnglishDigits } from "@/utils/numberFormatter";
 
 export function getOTP(data: SendOTPFormValues) {
-  return http.post("/user/get-otp", data).then(({ data }) => data.data);
+  return http
+    .post("/user/get-otp", {
+      ...data,
+      phoneNumber: toEnglishDigits(data.phoneNumber).trim(),
+    })
+    .then(({ data }) => data.data);
 }
 
 export function checkOTP(data: CheckOTPFormValues) {
-  return http.post("/user/check-otp", data).then(({ data }) => data.data);
+  return http
+    .post("/user/check-otp", {
+      ...data,
+      phoneNumber: toEnglishDigits(data.phoneNumber).trim(),
+      otp: toEnglishDigits(data.otp).trim(),
+    })
+    .then(({ data }) => data.data);
 }
 
 export function getUserProfile(options?: { cookieHeader?: string }) {

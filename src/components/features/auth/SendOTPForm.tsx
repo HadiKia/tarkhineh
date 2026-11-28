@@ -37,6 +37,10 @@ const SendOTPForm = ({
         <TextField
           id="phoneNumber"
           type="tel"
+          dir="ltr"
+          inputMode="tel"
+          autoComplete="tel-national"
+          className="font-sans!"
           label="شماره همراه"
           placeholder="۰۹۱۲ ..."
           error={errors.phoneNumber?.message}

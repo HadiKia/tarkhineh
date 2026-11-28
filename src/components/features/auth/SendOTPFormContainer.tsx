@@ -10,6 +10,7 @@ import { sendOTPSchema, SendOTPFormValues } from "@/validations/auth";
 import { getOTP } from "@/services/authService";
 import { ApiError } from "@/types";
 import SendOTPForm from "./SendOTPForm";
+import { toEnglishDigits } from "@/utils/numberFormatter";
 
 type SendOTPFormContainerProps = {
   setStep: Dispatch<SetStateAction<number>>;
@@ -40,9 +41,10 @@ export default function SendOTPFormContainer({
 
   const sendOTPHandler: SubmitHandler<SendOTPFormValues> = async (formData) => {
     try {
-      const data = await mutateAsync(formData);
+      const normalizedPhoneNumber = toEnglishDigits(formData.phoneNumber).trim();
+      const data = await mutateAsync({ phoneNumber: normalizedPhoneNumber });
       toast.success(data.message, {duration: 6000});
-      setPhoneNumber(formData.phoneNumber);
+      setPhoneNumber(normalizedPhoneNumber);
       onOTPSent();
       setStep(2);
     } catch (error) {
