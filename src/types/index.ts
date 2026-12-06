@@ -8,3 +8,4 @@ export * from "./hero";
 export * from "./branch";
 export * from "./coupon";
 export * from "./payment";
+export * from "./dashboard";

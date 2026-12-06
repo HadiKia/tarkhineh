@@ -1,17 +1,12 @@
 import type { Metadata } from "next";
-import DashboardHeader from "@/components/layouts/dashboard/DashboardHeader";
+import AdminDashboard from "@/components/features/admin/dashboard/AdminDashboard";
 
 export const metadata: Metadata = {
   title: "مدیریت",
 };
 
 const AdminPage = () => {
-  return (
-    <div>
-      <DashboardHeader title="مدیریت" />
-      <span>AdminPage</span>
-    </div>
-  );
+  return <AdminDashboard />;
 };
 
 export default AdminPage;
