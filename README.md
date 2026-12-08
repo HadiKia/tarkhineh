@@ -1,36 +1,105 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tarkhineh Frontend
+
+Tarkhineh is a responsive multi-branch restaurant ordering platform built with Next.js. Users can browse menus, search and filter products, select a branch, manage their cart, complete checkout, and track their orders.
+
+<div align="center">
+  <img
+    src="./screenshot.png"
+    alt="Tarkhineh home page"
+    width="100%"
+  />
+</div>
+
+## Features
+
+### Customer Features
+
+- Browse categorized restaurant menus
+- Search, sort, and filter products
+- View product details
+- Select a restaurant branch
+- Add, remove, and update cart items
+- Choose courier delivery or in-person pickup
+- Manage delivery addresses
+- Apply discount codes
+- Complete online or in-person checkout
+- Track order status
+- Phone-based OTP authentication
+- Manage profile information
+- Manage favorite products
+- Responsive About, Contact, FAQ, Terms, and Privacy pages
+- Dynamic SEO metadata
+
+### Admin Features
+
+- Admin dashboard overview
+- Manage products
+- Manage categories
+- Manage restaurant branches
+- Manage coupons
+- Manage users
+- Manage orders and order statuses
+- Search and pagination for products
+- Loading and skeleton states
+- Role-based access control
+
+## Tech Stack
+
+- Next.js App Router
+- React 19
+- TypeScript
+- Tailwind CSS
+- TanStack React Query
+- TanStack React Table
+- React Hook Form
+- Yup
+- Axios
+- shadcn/ui and Radix UI
+- date-fns and date-fns-jalali
+- Embla Carousel
+- Sonner
+
+## Project Structure
+
+```text
+src/
+├── app/          # Routes and layouts
+├── components/   # Shared UI and feature components
+├── contexts/     # Global client-side state
+├── hooks/        # Reusable React hooks
+├── services/     # API service functions
+├── types/        # Shared TypeScript types
+├── constants/    # Application constants
+└── lib/          # Utility functions
+```
 
 ## Getting Started
 
-First, run the development server:
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Available Scripts
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm run start
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Before starting the application, create `.env.development.local` based on
+`.env.example` and configure the API URL:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```env
+NEXT_PUBLIC_API_URL=http://localhost:5050/api
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The frontend requires the project API to be running and accessible through this URL.
 
-## Learn More
+## Related Project
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+You can view the complete source code on [GitHub](https://github.com/HadiKia/tarkhineh).
