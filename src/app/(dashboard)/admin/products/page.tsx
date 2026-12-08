@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import ProductsTable from "@/components/features/products/admin/ProductsTable";
 import ProductsTableSkeleton from "@/components/features/products/admin/ProductsTableSkeleton";
 import EmptyState from "@/components/common/EmptyState";
@@ -13,7 +14,7 @@ import { useSearchParams } from "next/navigation";
 import SearchRouteSection from "@/components/sections/search/SearchRouteSection";
 import ProductsPagination from "@/components/features/products/admin/ProductsPagination";
 
-const Products = () => {
+const ProductsContent = () => {
   const searchParams = useSearchParams();
   const search = searchParams.get("search")?.trim() ?? "";
   const pageParam = Number(searchParams.get("page"));
@@ -82,5 +83,11 @@ const Products = () => {
     </div>
   );
 };
+
+const Products = () => (
+  <Suspense fallback={<ProductsTableSkeleton />}>
+    <ProductsContent />
+  </Suspense>
+);
 
 export default Products;
