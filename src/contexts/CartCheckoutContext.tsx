@@ -76,7 +76,7 @@ export default function CartCheckoutProvider({
   children: ReactNode;
 }) {
   const [deliveryMethod, setDeliveryMethod] =
-    useState<DeliveryMethod | null>(null);
+    useState<DeliveryMethod | null>("courier");
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("online");
   const [paymentGateway, setPaymentGateway] =
     useState<PaymentGateway>("saman");
@@ -104,7 +104,7 @@ export default function CartCheckoutProvider({
 
     queueMicrotask(() => {
       if (parsedStoredState) {
-        setDeliveryMethod(parsedStoredState.deliveryMethod);
+        setDeliveryMethod(parsedStoredState.deliveryMethod ?? "courier");
         setPaymentMethod(parsedStoredState.paymentMethod);
         setPaymentGateway(parsedStoredState.paymentGateway);
         setSelectedAddressId(parsedStoredState.selectedAddressId);
@@ -121,7 +121,7 @@ export default function CartCheckoutProvider({
         const parsedState: unknown = JSON.parse(event.newValue);
 
         if (isPersistedCartCheckoutState(parsedState)) {
-          setDeliveryMethod(parsedState.deliveryMethod);
+          setDeliveryMethod(parsedState.deliveryMethod ?? "courier");
           setPaymentMethod(parsedState.paymentMethod);
           setPaymentGateway(parsedState.paymentGateway);
           setSelectedAddressId(parsedState.selectedAddressId);

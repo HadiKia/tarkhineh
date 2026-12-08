@@ -35,10 +35,10 @@ export default function PlaceOrderButton({
   const isDisabled =
     mutation.isPending ||
     !isDeliveryStepComplete ||
-    (deliveryMethod === "pickup" && !selectedBranchId);
+    !selectedBranchId;
 
   const handleSubmit = async () => {
-    if (isDisabled || !deliveryMethod) return;
+    if (isDisabled || !deliveryMethod || !selectedBranchId) return;
 
     try {
       const { payment, message } = await mutation.mutateAsync({
