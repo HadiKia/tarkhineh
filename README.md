@@ -100,6 +100,7 @@ NEXT_PUBLIC_API_URL=http://localhost:5050/api
 
 The frontend requires the project API to be running and accessible through this URL.
 
-## Related Project
+## Related Repositories
 
-You can view the complete source code on [GitHub](https://github.com/HadiKia/tarkhineh).
+- [Tarkhineh Frontend](https://github.com/HadiKia/tarkhineh)
+- [Tarkhineh Backend](https://github.com/HadiKia/tarkhineh-backend)
