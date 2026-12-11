@@ -3,13 +3,10 @@ import "./globals.css";
 import estedadFont from "@/constants/localFont";
 import Header from "@/components/layouts/root/Header";
 import Footer from "@/components/layouts/root/Footer";
-import { Inter } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { Toaster } from "sonner";
 import ReactQueryProvider from "../providers/ReactQueryProvider";
 import BranchProvider from "@/contexts/BranchContext";
-
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
   title: {
@@ -25,7 +22,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fa" dir="rtl" className={cn("antialiased", estedadFont.variable, "font-sans", inter.variable)}>
+    <html
+      lang="fa"
+      dir="rtl"
+      className={cn("antialiased", estedadFont.variable, "font-sans")}
+    >
       <body className="min-h-dvh flex flex-col">
         <ReactQueryProvider>
           <BranchProvider>
