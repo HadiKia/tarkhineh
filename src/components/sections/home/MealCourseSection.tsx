@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import ErrorState from "@/components/common/ErrorState";
 import { useGetCategories } from "@/hooks/useCategories";
 import { CategoryType, ProductCategoryType } from "@/types";
 import { isPersistedCategory } from "@/utils/category";
@@ -10,13 +11,24 @@ import MealCourseSkeleton from "./MealCourseSkeleton";
 import { Button } from "@/components/ui/button";
 
 export default function MealCourseSection() {
-  const { data, isFetching } = useGetCategories({
+  const { data, isPending, isError, refetch } = useGetCategories({
     type: CategoryType.PRODUCT,
     productType: ProductCategoryType.MEAL_COURSE,
   });
 
-  if (isFetching) {
+  if (isPending && !data) {
     return <MealCourseSkeleton />;
+  }
+
+  if (isError && !data) {
+    return (
+      <ErrorState
+        title="دریافت منوی رستوران انجام نشد"
+        description="لطفاً دوباره تلاش کنید."
+        onRetry={() => refetch()}
+        homeHref={null}
+      />
+    );
   }
 
   const mealCourses = data?.categories.filter(isPersistedCategory) ?? [];

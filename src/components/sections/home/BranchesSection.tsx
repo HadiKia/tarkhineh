@@ -2,14 +2,26 @@
 
 import Image from "next/image";
 
+import ErrorState from "@/components/common/ErrorState";
 import { useGetBranches } from "@/hooks/useBranches";
 import BranchesSkeleton from "./BranchesSkeleton";
 
 export default function BranchesSection() {
-  const { data, isFetching } = useGetBranches();
+  const { data, isPending, isError, refetch } = useGetBranches();
 
-  if (isFetching) {
+  if (isPending && !data) {
     return <BranchesSkeleton />;
+  }
+
+  if (isError && !data) {
+    return (
+      <ErrorState
+        title="دریافت اطلاعات شعب انجام نشد"
+        description="لطفاً دوباره تلاش کنید."
+        onRetry={() => refetch()}
+        homeHref={null}
+      />
+    );
   }
 
   const branches = data?.branches ?? [];
