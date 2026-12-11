@@ -55,7 +55,7 @@ const ProductFormContainer = ({ product }: ProductFormContainerProps) => {
   const productFoodGroup = useMemo(() => {
     if (!product) return null;
     return allFoodGroupCategories.find(
-      (c) => c._id === (product.category as any)?._id
+      (c) => c._id === product.category?._id,
     );
   }, [product, allFoodGroupCategories]);
 
