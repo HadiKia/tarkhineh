@@ -1,5 +1,7 @@
 import axios, { type AxiosError, type AxiosRequestConfig } from "axios";
 
+import { AUTH_SESSION_EXPIRED_EVENT } from "@/constants/auth";
+
 type RetryAxiosRequestConfig = AxiosRequestConfig & {
   _retry?: boolean;
 };
@@ -10,6 +12,14 @@ const app = axios.create({
 });
 
 let refreshPromise: Promise<unknown> | null = null;
+let sessionExpiredNotified = false;
+
+function notifySessionExpired() {
+  if (sessionExpiredNotified || typeof window === "undefined") return;
+
+  sessionExpiredNotified = true;
+  window.dispatchEvent(new Event(AUTH_SESSION_EXPIRED_EVENT));
+}
 
 function refreshAccessToken() {
   if (!refreshPromise) {
@@ -45,8 +55,10 @@ app.interceptors.response.use(
       originalConfig._retry = true;
       try {
         await refreshAccessToken();
+        sessionExpiredNotified = false;
         return app(originalConfig);
       } catch (error) {
+        notifySessionExpired();
         return Promise.reject(error);
       }
     }

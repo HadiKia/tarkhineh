@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import AuthModal from "@/components/features/auth/AuthModal";
 import LogoutModal from "@/components/features/auth/LogoutModal";
+import { AUTH_SESSION_EXPIRED_EVENT } from "@/constants/auth";
 import { useGetUser } from "@/hooks/useAuth";
 import Link from "next/link";
 import { sidebarConfig } from "../dashboard/sidebar.config";
@@ -23,9 +24,28 @@ export default function UserMenu() {
   const { data, isLoading } = useGetUser();
   const user = data?.user;
 
+  useEffect(() => {
+    const handleSessionExpired = () => setIsAuthModalOpen(true);
+
+    window.addEventListener(AUTH_SESSION_EXPIRED_EVENT, handleSessionExpired);
+
+    return () =>
+      window.removeEventListener(
+        AUTH_SESSION_EXPIRED_EVENT,
+        handleSessionExpired,
+      );
+  }, []);
+
   const pathname = usePathname();
   const isDashboard =
     pathname.startsWith("/profile") || pathname.startsWith("/admin") || pathname.startsWith("/panel");;
+
+  const authModal = (
+    <AuthModal
+      open={isAuthModalOpen}
+      onClose={() => setIsAuthModalOpen(false)}
+    />
+  );
 
     if (isLoading) {
   return (
@@ -44,10 +64,7 @@ export default function UserMenu() {
           <User />
         </Button>
 
-        <AuthModal
-          open={isAuthModalOpen}
-          onClose={() => setIsAuthModalOpen(false)}
-        />
+        {authModal}
       </>
     );
   }
@@ -103,6 +120,7 @@ export default function UserMenu() {
       open={isLogoutModalOpen}
       onClose={() => setIsLogoutModalOpen(false)}
     />
+    {authModal}
     </>
   );
 }
