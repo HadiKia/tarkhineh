@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { Toaster } from "sonner";
 import ReactQueryProvider from "../providers/ReactQueryProvider";
 import BranchProvider from "@/contexts/BranchContext";
+import OfflineBanner from "@/components/common/OfflineBanner";
 
 export const metadata: Metadata = {
   title: {
@@ -30,6 +31,7 @@ export default function RootLayout({
       <body className="min-h-dvh flex flex-col">
         <ReactQueryProvider>
           <BranchProvider>
+            <OfflineBanner />
             <Header />
             <main className="flex flex-1 flex-col">{children}</main>
             <Footer />
