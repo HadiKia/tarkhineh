@@ -3,6 +3,7 @@
 import CouponsTable from "@/components/features/coupons/CouponsTable";
 import CouponsTableSkeleton from "@/components/features/coupons/CouponsTableSkeleton";
 import EmptyState from "@/components/common/EmptyState";
+import ErrorState from "@/components/common/ErrorState";
 import DashboardHeader from "@/components/layouts/dashboard/DashboardHeader";
 import { useGetCoupons } from "@/hooks/useCoupons";
 import { ADD_COUPON_PATH } from "@/constants/coupons";
@@ -11,7 +12,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
 export default function CouponsPage() {
-  const { data, isFetching } = useGetCoupons();
+  const { data, isPending, isError, refetch } = useGetCoupons();
   const coupons = data?.coupons ?? [];
 
   return (
@@ -40,8 +41,13 @@ export default function CouponsPage() {
         </Link>
       </Button>
 
-      {isFetching ? (
+      {isPending && !data ? (
         <CouponsTableSkeleton />
+      ) : isError && !data ? (
+        <ErrorState
+          title="دریافت کدهای تخفیف انجام نشد"
+          onRetry={() => refetch()}
+        />
       ) : coupons.length > 0 ? (
         <CouponsTable coupons={coupons} />
       ) : (

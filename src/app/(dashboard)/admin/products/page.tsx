@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import ProductsTable from "@/components/features/products/admin/ProductsTable";
 import ProductsTableSkeleton from "@/components/features/products/admin/ProductsTableSkeleton";
 import EmptyState from "@/components/common/EmptyState";
+import ErrorState from "@/components/common/ErrorState";
 import DashboardHeader from "@/components/layouts/dashboard/DashboardHeader";
 import { Button } from "@/components/ui/button";
 import { ADD_PRODUCT_PATH } from "@/constants/products";
@@ -20,7 +21,7 @@ const ProductsContent = () => {
   const pageParam = Number(searchParams.get("page"));
   const page = Number.isInteger(pageParam) && pageParam > 0 ? pageParam : 1;
   const limit = 8;
-  const { data, isFetching } = useGetProducts(
+  const { data, isPending, isError, refetch } = useGetProducts(
     search ? { search, page, limit } : { page, limit },
   );
 
@@ -60,8 +61,13 @@ const ProductsContent = () => {
         </Link>
       </Button>
 
-      {isFetching ? (
+      {isPending && !data ? (
         <ProductsTableSkeleton />
+      ) : isError && !data ? (
+        <ErrorState
+          title="دریافت محصولات انجام نشد"
+          onRetry={() => refetch()}
+        />
       ) : data?.products && data.products.length > 0 ? (
         <ProductsTable products={data.products} />
       ) : (

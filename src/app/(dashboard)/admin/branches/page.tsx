@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Add, AddCircle } from "iconsax-reactjs";
 
 import EmptyState from "@/components/common/EmptyState";
+import ErrorState from "@/components/common/ErrorState";
 import DashboardHeader from "@/components/layouts/dashboard/DashboardHeader";
 import { Button } from "@/components/ui/button";
 import { ADD_BRANCH_PATH } from "@/constants/branches";
@@ -13,7 +14,7 @@ import BranchesTable from "@/components/features/branches/BranchesTable";
 import BranchesTableSkeleton from "@/components/features/branches/BranchesTableSkeleton";
 
 const Branches = () => {
-  const { data, isFetching } = useGetBranches();
+  const { data, isPending, isError, refetch } = useGetBranches();
   const branches = useMemo(() => data?.branches ?? [], [data?.branches]);
 
   return (
@@ -42,8 +43,13 @@ const Branches = () => {
         </Link>
       </Button>
 
-      {isFetching ? (
+      {isPending && !data ? (
         <BranchesTableSkeleton />
+      ) : isError && !data ? (
+        <ErrorState
+          title="دریافت شعبه‌ها انجام نشد"
+          onRetry={() => refetch()}
+        />
       ) : branches.length > 0 ? (
         <BranchesTable branches={branches} />
       ) : (

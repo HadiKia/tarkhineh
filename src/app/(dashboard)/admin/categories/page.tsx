@@ -3,6 +3,7 @@
 import CategoriesTable from "@/components/features/categories/CategoriesTable";
 import CategoriesTableSkeleton from "@/components/features/categories/CategoriesTableSkeleton";
 import EmptyState from "@/components/common/EmptyState";
+import ErrorState from "@/components/common/ErrorState";
 import DashboardHeader from "@/components/layouts/dashboard/DashboardHeader";
 import { Button } from "@/components/ui/button";
 import { ADD_CATEGORY_PATH } from "@/constants/categories";
@@ -14,7 +15,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 
 const Categories = () => {
-  const { data, isFetching } = useGetCategories({
+  const { data, isPending, isError, refetch } = useGetCategories({
     type: CategoryType.PRODUCT,
   });
 
@@ -49,8 +50,13 @@ const Categories = () => {
         </Link>
       </Button>
 
-      {isFetching ? (
+      {isPending && !data ? (
         <CategoriesTableSkeleton />
+      ) : isError && !data ? (
+        <ErrorState
+          title="دریافت دسته‌بندی‌ها انجام نشد"
+          onRetry={() => refetch()}
+        />
       ) : categories.length > 0 ? (
         <CategoriesTable categories={categories} />
       ) : (

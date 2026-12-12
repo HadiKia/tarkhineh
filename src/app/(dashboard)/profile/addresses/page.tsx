@@ -5,6 +5,7 @@ import Link from "next/link";
 
 import DashboardHeader from "@/components/layouts/dashboard/DashboardHeader";
 import EmptyState from "@/components/common/EmptyState";
+import ErrorState from "@/components/common/ErrorState";
 import AddressModal from "@/components/features/address/AddressModal";
 import DeleteAddressModal from "@/components/features/address/DeleteAddressModal";
 import { useGetAddresses } from "@/hooks/useAddress";
@@ -16,7 +17,7 @@ import type { Address } from "@/types";
 import { ADD_ADDRESS_PATH } from "@/constants/address";
 
 const Addresses = () => {
-  const { data, isFetching } = useGetAddresses();
+  const { data, isPending, isError, refetch } = useGetAddresses();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingAddress, setEditingAddress] = useState<Address | null>(null);
   const [deletingAddress, setDeletingAddress] = useState<Address | null>(null);
@@ -28,8 +29,10 @@ const Addresses = () => {
       <div className="relative">
         <DashboardHeader title="آدرس‌ها" />
 
-        {isFetching ? (
+        {isPending && !data ? (
           <AddressListSkeleton />
+        ) : isError && !data ? (
+          <ErrorState title="دریافت آدرس‌ها انجام نشد" onRetry={() => refetch()} />
         ) : addresses.length > 0 ? (
           <>
             <AddressList
