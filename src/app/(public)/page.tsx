@@ -5,10 +5,9 @@ import IntroductionSection from "@/components/sections/home/IntroductionSection"
 import MealCourseSection from "@/components/sections/home/MealCourseSection";
 import SearchRouteSection from "@/components/sections/search/SearchRouteSection";
 import { HOME_HERO_SLIDES } from "@/constants/homeHero";
+import { createPublicMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "سفارش آنلاین غذا",
-};
+export const metadata: Metadata = createPublicMetadata({ title: "سفارش آنلاین غذا" });
 
 export default function Home() {
   return (

@@ -14,6 +14,7 @@ import { getCategoryById } from "@/services/categoryService";
 
 import ProductDetailsSection from "@/components/sections/product/ProductDetailsSection";
 import { ProductBreadcrumbData, ProductResult } from "@/types";
+import { createPublicMetadata, getMediaUrl } from "@/lib/metadata";
 
 
 type Props = {
@@ -26,8 +27,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   try {
     const productData = await getProductBySlug(slug);
 
+    const { title, description, mainImageUrl } = productData.product;
+    const metadata = createPublicMetadata({
+      title,
+      description,
+      image: mainImageUrl ?? "/images/hero/hero-1.png",
+    });
+
     return {
-      title: productData.product.title,
+      ...metadata,
+      openGraph: {
+        ...metadata.openGraph,
+        images: mainImageUrl
+          ? [{ url: getMediaUrl(mainImageUrl)!, alt: title }]
+          : metadata.openGraph?.images,
+      },
     };
   } catch {
     return {

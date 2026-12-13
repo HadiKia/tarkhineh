@@ -29,6 +29,7 @@ import CategoryFilterSkeleton from "@/components/sections/menu/CategoryFilterSke
 import ProductGridSkeleton from "@/components/sections/menu/ProductGridSkeleton";
 import TextFieldSkeleton from "@/components/common/TextFieldSkeleton";
 import SearchSection from "@/components/sections/menu/SearchSection";
+import { createPublicMetadata } from "@/lib/metadata";
 
 type MenuSearchParams = {
   mealCourse?: string;
@@ -41,9 +42,7 @@ const VALID_SORT_VALUES: StaticProductFilter[] = ["popular", "economic"];
 
 const ALLOWED_PARAMS = new Set(["mealCourse", "foodGroup", "search", "sort"]);
 
-export const metadata: Metadata = {
-  title: "منوی غذا",
-};
+export const metadata: Metadata = createPublicMetadata({ title: "منوی غذا" });
 
 export default async function MenuPage({
   searchParams,

@@ -12,6 +12,7 @@ import { getProducts } from "@/services/productService";
 import ProductGridSkeleton from "@/components/sections/menu/ProductGridSkeleton";
 import ProductResultsSection from "@/components/sections/products/ProductResultsSection";
 import SearchRouteSection from "@/components/sections/search/SearchRouteSection";
+import { createPublicMetadata } from "@/lib/metadata";
 
 type SearchParams = {
   search?: string;
@@ -25,9 +26,9 @@ export async function generateMetadata({
   const { search } = await searchParams;
   const query = search?.trim();
 
-  return {
+  return createPublicMetadata({
     title: query ? `نتایج جستجو برای "${query}"` : "جستجو",
-  };
+  });
 }
 
 export default async function SearchPage({

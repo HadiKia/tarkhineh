@@ -8,13 +8,28 @@ import { Toaster } from "sonner";
 import ReactQueryProvider from "../providers/ReactQueryProvider";
 import BranchProvider from "@/contexts/BranchContext";
 import OfflineBanner from "@/components/common/OfflineBanner";
+import { getSiteAssetUrl, metadataBase } from "@/lib/metadata";
 
 export const metadata: Metadata = {
+  metadataBase,
   title: {
     template: "%s | ترخینه",
     default: "ترخینه | رستوران‌های زنجیره‌ای",
   },
   description: "رستوران‌های زنجیره‌ای ترخینه؛ سفارش آنلاین غذا و مشاهده شعب.",
+  openGraph: {
+    type: "website",
+    locale: "fa_IR",
+    siteName: "ترخینه",
+    title: "ترخینه | رستوران‌های زنجیره‌ای",
+    description: "رستوران‌های زنجیره‌ای ترخینه؛ سفارش آنلاین غذا و مشاهده شعب.",
+    images: [
+      {
+        url: getSiteAssetUrl("/images/hero/hero-1.png"),
+        alt: "ترخینه | رستوران‌های زنجیره‌ای",
+      },
+    ],
+  },
 };
 
 export default function RootLayout({

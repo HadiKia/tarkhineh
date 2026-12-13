@@ -2,10 +2,9 @@ import AboutDescriptionSection from "@/components/sections/about/AboutDescriptio
 import AboutValuesSection from "@/components/sections/about/AboutValuesSection";
 import type { Metadata } from "next";
 import PageHeroSection from "@/components/sections/shared/PageHeroSection";
+import { createPublicMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "درباره ترخینه",
-};
+export const metadata: Metadata = createPublicMetadata({ title: "درباره ترخینه", image: "/images/about/slider.png" });
 
 export default function AboutPage() {
   return (
