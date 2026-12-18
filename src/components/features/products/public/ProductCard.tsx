@@ -1,6 +1,5 @@
-import Image from "next/image";
-
 import { Product } from "@/types";
+import ImageWithFallback from "@/components/common/ImageWithFallback";
 
 import ProductRating from "./ProductRating";
 import { cn } from "@/lib/utils";
@@ -34,8 +33,8 @@ export default function ProductCard({ product }: ProductCardProps) {
     <article className="flex overflow-hidden rounded-sm border border-gray-4 bg-white transition-opacity lg:rounded-lg">
       <div className="relative w-23 shrink-0 lg:w-42.5">
         <Link href={productHref}>
-          <Image
-            src={mainImageUrl ?? "/images/empty/placeholder.png"}
+          <ImageWithFallback
+            src={mainImageUrl}
             alt={title}
             fill
             sizes="(min-width:1024px) 170px, 92px"

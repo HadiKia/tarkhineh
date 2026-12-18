@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
+import ImageWithFallback from "@/components/common/ImageWithFallback";
 import ProductPrice from "@/components/features/products/public/ProductPrice";
 import ProductLike from "@/components/features/products/public/ProductLike";
 import ProductAddToCart from "@/components/features/products/public/ProductAddToCart";
@@ -44,8 +44,8 @@ export default function FavoriteProductCard({
   return (
     <article className="overflow-hidden rounded lg:rounded-lg border border-gray-4 bg-white flex flex-col h-full">
       <Link href={productHref} className="relative block h-26 lg:h-35">
-        <Image
-          src={mainImageUrl ?? "/images/empty/placeholder.png"}
+        <ImageWithFallback
+          src={mainImageUrl}
           alt={title}
           fill
           sizes="(max-width: 1024px) 100vw"

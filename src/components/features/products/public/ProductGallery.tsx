@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 
+import ImageWithFallback from "@/components/common/ImageWithFallback";
 import {
   Carousel,
   CarouselApi,
@@ -66,7 +66,7 @@ export default function ProductGallery({
             {galleryImages.map((image, index) => (
               <CarouselItem key={`${image}-${index}`}>
                 <div className="relative h-52 overflow-hidden rounded-lg lg:rounded-2xl bg-muted lg:h-auto lg:aspect-square">
-                  <Image
+                  <ImageWithFallback
                     src={image}
                     alt={`${title}-${index + 1}`}
                     fill
@@ -95,7 +95,7 @@ export default function ProductGallery({
                   : "opacity-60 cursor-pointer",
               )}
             >
-              <Image
+              <ImageWithFallback
                 src={image}
                 alt={`${title}-thumbnail-${index + 1}`}
                 fill

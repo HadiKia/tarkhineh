@@ -1,13 +1,13 @@
 "use client";
 
 import { useQueryClient } from "@tanstack/react-query";
-import Image from "next/image";
 import Link from "next/link";
 import { Add, Minus, Trash } from "iconsax-reactjs";
 import { toast } from "sonner";
 
 import ProductPrice from "@/components/features/products/public/ProductPrice";
 import ProductRating from "@/components/features/products/public/ProductRating";
+import ImageWithFallback from "@/components/common/ImageWithFallback";
 import { Button } from "@/components/ui/button";
 import {
   useAddToCart,
@@ -72,8 +72,8 @@ export default function CartItemCard({ product }: CartItemCardProps) {
     <article className="flex shrink-0 gap-2 overflow-hidden p-2 lg:gap-0 lg:shrink-0 lg:rounded-lg lg:border lg:border-gray-4 lg:p-0">
       <div className="hidden md:block relative w-23 shrink-0 lg:w-42.5 rounded overflow-hidden lg:rounded-none lg:min-h-39.5">
         <Link href={productHref}>
-          <Image
-            src={mainImageUrl ?? "/images/empty/placeholder.png"}
+          <ImageWithFallback
+            src={mainImageUrl}
             alt={title}
             fill
             sizes="(min-width:1024px) 170px, 92px"

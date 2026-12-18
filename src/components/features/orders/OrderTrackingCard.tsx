@@ -1,5 +1,4 @@
-import Image from "next/image";
-
+import ImageWithFallback from "@/components/common/ImageWithFallback";
 import { getOrderStatusOptions } from "@/constants/orders";
 import type { PaymentResult } from "@/types";
 import { cn } from "@/lib/utils";
@@ -187,10 +186,11 @@ export default function OrderTrackingCard({
               className="flex flex-col border border-gray-4 rounded-lg overflow-hidden"
             >
               <div className="relative aspect-video h-12 md:h-20">
-                <Image
-                  src={mainImageUrl ?? "/images/empty/placeholder.png"}
+                <ImageWithFallback
+                  src={mainImageUrl}
                   alt={title}
                   fill
+                  sizes="(min-width: 1024px) 160px, 25vw"
                   className="object-cover"
                 />
                 <span className="absolute bottom-1 inset-e-1 md:bottom-2 md:inset-e-2 bg-white text-primary rounded px-1 text-xs text-center">

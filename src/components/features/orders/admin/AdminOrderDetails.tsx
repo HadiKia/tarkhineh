@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { Call, Location, User } from "iconsax-reactjs";
 
+import ImageWithFallback from "@/components/common/ImageWithFallback";
 import ProductDiscountBadge from "@/components/features/products/public/ProductDiscountBadge";
 import { paymentGatewayLabels } from "@/constants/payment";
 import type { AdminPaymentResult } from "@/types";
@@ -152,10 +152,11 @@ export default function AdminOrderDetails({ payment }: AdminOrderDetailsProps) {
                 className="flex items-center gap-3 py-3 first:pt-0 last:pb-0"
               >
                 <div className="relative size-16 shrink-0 overflow-hidden rounded-lg bg-gray-2 lg:size-20">
-                  <Image
-                    src={mainImageUrl ?? "/images/empty/placeholder.png"}
+                  <ImageWithFallback
+                    src={mainImageUrl}
                     alt={title}
                     fill
+                    sizes="(min-width: 1024px) 80px, 64px"
                     className="object-cover"
                   />
                 </div>
