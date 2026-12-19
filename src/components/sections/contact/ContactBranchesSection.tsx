@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
-
 import ErrorState from "@/components/common/ErrorState";
+import ImageWithFallback from "@/components/common/ImageWithFallback";
 import { useGetBranches } from "@/hooks/useBranches";
 import ContactBranchesSkeleton from "./ContactBranchesSkeleton";
 
@@ -39,8 +38,8 @@ export default function ContactBranchesSection() {
             className="flex flex-col md:flex-row md:items-stretch overflow-hidden rounded-sm border border-gray-4 bg-white transition-opacity lg:rounded-lg"
           >
             <div className="relative w-full min-h-28 lg:w-150 lg:min-h-70 lg:flex-1">
-              <Image
-                src={branch.imageUrl ?? "/images/empty/placeholder.png"}
+              <ImageWithFallback
+                src={branch.imageUrl}
                 alt={branch.title}
                 fill
                 sizes="(min-width: 1024px) 25vw, 144px"

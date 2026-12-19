@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
-
 import ErrorState from "@/components/common/ErrorState";
+import ImageWithFallback from "@/components/common/ImageWithFallback";
 import { useGetBranches } from "@/hooks/useBranches";
 import BranchesSkeleton from "./BranchesSkeleton";
 
@@ -43,8 +42,8 @@ export default function BranchesSection() {
             className="flex items-stretch lg:flex-col overflow-hidden rounded-sm border border-gray-4 bg-white transition-opacity lg:rounded-lg"
           >
             <div className="relative w-36 shrink-0 lg:w-full h-20 lg:h-57.5">
-              <Image
-                src={branch.imageUrl ?? "/images/empty/placeholder.png"}
+              <ImageWithFallback
+                src={branch.imageUrl}
                 alt={branch.title}
                 fill
                 sizes="(min-width: 1024px) 25vw, 144px"

@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 
 import ErrorState from "@/components/common/ErrorState";
+import ImageWithFallback from "@/components/common/ImageWithFallback";
 import { useGetCategories } from "@/hooks/useCategories";
 import { CategoryType, ProductCategoryType } from "@/types";
 import { isPersistedCategory } from "@/utils/category";
@@ -50,8 +50,8 @@ export default function MealCourseSection() {
             className="group relative flex flex-col items-center gap-2.5 lg:gap-4"
           >
             <div className="relative aspect-square size-30 lg:size-60 overflow-hidden z-1 rounded-full drop-shadow">
-              <Image
-                src={category.imageUrl ?? "/images/empty/placeholder.png"}
+              <ImageWithFallback
+                src={category.imageUrl}
                 alt={category.title}
                 fill
                 sizes="(min-width: 1024px) 240px, 120px"
