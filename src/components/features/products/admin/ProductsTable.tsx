@@ -7,9 +7,9 @@ import {
   useReactTable,
   type ColumnDef,
 } from "@tanstack/react-table";
-import Image from "next/image";
 import Link from "next/link";
 
+import ImageWithFallback from "@/components/common/ImageWithFallback";
 import { Button } from "@/components/ui/button";
 import { EDIT_PRODUCT_PATH } from "@/constants/products";
 import { Product } from "@/types";
@@ -38,19 +38,13 @@ const ProductsTable = ({ products }: ProductsTableProps) => {
           const imageUrl = row.original.mainImageUrl;
           return (
             <div className="relative size-10 overflow-hidden rounded-lg">
-              {imageUrl ? (
-                <Image
-                  src={imageUrl}
-                  alt={row.original.title}
-                  fill
-                  className="object-cover"
-                  sizes="40px"
-                />
-              ) : (
-                <div className="flex size-full items-center justify-center bg-gray-2 text-xs text-gray-5">
-                  -
-                </div>
-              )}
+              <ImageWithFallback
+                src={imageUrl}
+                alt={row.original.title}
+                fill
+                className="object-cover"
+                sizes="40px"
+              />
             </div>
           );
         },
