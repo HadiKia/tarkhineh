@@ -8,8 +8,7 @@ import {
   type ColumnDef,
 } from "@tanstack/react-table";
 
-import Image from "next/image";
-
+import ImageWithFallback from "@/components/common/ImageWithFallback";
 import { Button } from "@/components/ui/button";
 import type { User, UserRole } from "@/types";
 import { formatDate } from "@/utils/numberFormatter";
@@ -60,17 +59,16 @@ const UsersTable = ({ users }: UsersTableProps) => {
         header: "آواتار",
         size: 40,
         cell: ({ row }) => {
-          const avatarUrl =
-            row.original.avatarUrl ?? "/images/dashboard/profile.png";
           return (
-              <div className="relative size-10 overflow-hidden rounded-full mx-auto">
-                <Image
-                  src={avatarUrl}
-                  alt={row.original.name ?? row.original.phoneNumber}
-                  fill
-                  className="object-cover"
-                  sizes="40px"
-                />
+            <div className="relative mx-auto size-10 overflow-hidden rounded-full">
+              <ImageWithFallback
+                src={row.original.avatarUrl}
+                fallbackSrc="/images/dashboard/profile.png"
+                alt={row.original.name ?? row.original.phoneNumber}
+                fill
+                className="object-cover"
+                sizes="40px"
+              />
             </div>
           );
         },
