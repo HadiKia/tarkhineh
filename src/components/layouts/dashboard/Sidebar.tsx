@@ -7,10 +7,10 @@ import { useGetUser } from "@/hooks/useAuth";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { LogoutCurve } from "iconsax-reactjs";
-import Image from "next/image";
 import { formatPhone } from "@/utils/numberFormatter";
 import SidebarSkeleton from "./SidebarSkeleton";
 import { useState } from "react";
+import ImageWithFallback from "@/components/common/ImageWithFallback";
 import LogoutModal from "@/components/features/auth/LogoutModal";
 
 export default function Sidebar() {
@@ -33,13 +33,16 @@ export default function Sidebar() {
   return (
     <div className="lg:px-2 lg:py-4 lg:border lg:border-gray-4 lg:rounded-lg">
       <div className="pb-2 border-b border-gray-6 mb-2 flex items-center gap-x-2 xl:gap-x-6">
-        <Image
-          src={user.avatarUrl || "/images/dashboard/profile.png"}
-          alt="profile"
-          width={88}
-          height={88}
-          className="h-12 w-12 lg:h-22 lg:w-22 rounded-full object-cover border border-gray-4 shrink-0"
-        />
+        <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full lg:h-22 lg:w-22">
+          <ImageWithFallback
+            src={user.avatarUrl}
+            fallbackSrc="/images/dashboard/profile.png"
+            alt={user.name || user.phoneNumber || "پروفایل کاربر"}
+            fill
+            sizes="(min-width: 1024px) 88px, 48px"
+            className="rounded-full border border-gray-4 object-cover"
+          />
+        </div>
         <div className="flex min-w-0 flex-col gap-y-1">
           <span className="text-sm lg:text-base text-gray-8 line-clamp-2 wrap-break-word">
             {user.name || "کاربر ترخینه"}
